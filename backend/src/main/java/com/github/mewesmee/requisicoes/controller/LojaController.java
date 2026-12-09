@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.github.mewesmee.requisicoes.model.Loja;
+import com.github.mewesmee.requisicoes.model.Piso;
 import com.github.mewesmee.requisicoes.service.LojaService;
+import com.github.mewesmee.requisicoes.service.PisoService;
 
 @RestController
 @RequestMapping("/lojas")
@@ -18,8 +20,11 @@ public class LojaController {
 
     private final LojaService lojaService;
 
-    public LojaController(LojaService lojaService) {
+    private final PisoService pisoService;
+
+    public LojaController(LojaService lojaService, PisoService pisoService) {
         this.lojaService = lojaService;
+        this.pisoService = pisoService;
     }
 
     @GetMapping
@@ -31,6 +36,11 @@ public class LojaController {
     public Loja buscarPorId(@PathVariable Long id) {
         return lojaService.buscarPorId(id);
     }
+
+    @GetMapping("/{lojaId}/pisos")
+    public List<Piso> listarPisosDaLoja(@PathVariable Long lojaId) {
+        return pisoService.listarPorLoja(lojaId);
+    } 
 
     @PostMapping
     public Loja salvar(@RequestBody Loja loja) {

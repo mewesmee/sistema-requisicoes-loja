@@ -20,6 +20,10 @@ public class PisoService {
         return pisoRepository.findAll();
     }
 
+    public List<Piso> listarPorLoja(Long lojaId) {
+        return pisoRepository.findByLojaId(lojaId);
+    }
+
     public Piso buscarPorId(Long id) {
         return pisoRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Piso não encontrado"));
