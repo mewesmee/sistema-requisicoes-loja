@@ -108,4 +108,27 @@ public class ItemRequisicaoService {
 
          return itemRequisicaoRepository.save(item);
     }
+
+    public ItemRequisicao atualizarQuantidadeSeparada(
+        Long itemId,
+        Integer quantidadeSeparada) {
+
+    ItemRequisicao item = buscarPorId(itemId);
+
+    if (item.getRequisicao().getStatusRequisicao()
+            != StatusRequisicao.EM_SEPARACAO) {
+
+        throw new RuntimeException(
+                "Não é possível atualizar a separação nesta etapa");
+    }
+
+    if (quantidadeSeparada == null || quantidadeSeparada < 0) {
+        throw new RuntimeException(
+                "A quantidade separada não pode ser negativa");
+    }
+
+    item.setQuantidadeSeparada(quantidadeSeparada);
+
+    return itemRequisicaoRepository.save(item);
+    }
 }
