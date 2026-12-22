@@ -27,5 +27,29 @@ public class ItemRequisicaoController {
         @GetMapping("/{id}")
         public ItemRequisicao buscarPorId(@PathVariable Long id) {
             return itemRequisicaoService.buscarPorId(id);
-        }
+    }
+
+    @PostMapping("/requisicao/{requisicaoId}/produto/{produtoId}")
+    public ItemRequisicao adicionarProduto(
+            @PathVariable Long requisicaoId,
+            @PathVariable Long produtoId,
+            @RequestParam Integer quantidadeSolicitada) {
+
+        return itemRequisicaoService.adicionarProduto(
+                requisicaoId,
+                produtoId,
+                quantidadeSolicitada
+        );
+    }
+
+    @PutMapping("/{itemId}/quantidade-solicitada")
+    public ItemRequisicao atualizarQuantidadeSolicitada(
+            @PathVariable Long itemId,
+            @RequestParam Integer quantidadeSeparada) {
+
+        return itemRequisicaoService.atualizarQuantidadeSeparada(
+                itemId,
+                quantidadeSeparada
+        );
+    }
 }

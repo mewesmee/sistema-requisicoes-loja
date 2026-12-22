@@ -60,4 +60,18 @@ public class RequisicaoService {
 
         return requisicaoRepository.save(requisicao);
     }
+
+    public Requisicao iniciarSeparacao(Long requisicaoId) {
+
+        Requisicao requisicao = buscarPorId(requisicaoId);
+
+        if (requisicao.getStatusRequisicao() != StatusRequisicao.EM_ANDAMENTO) {
+            throw new RuntimeException(
+                "Esta requisição não pode iniciar a separação");
+        }
+
+        requisicao.setStatusRequisicao(StatusRequisicao.EM_SEPARACAO);
+
+        return requisicaoRepository.save(requisicao);
+    }
 }
