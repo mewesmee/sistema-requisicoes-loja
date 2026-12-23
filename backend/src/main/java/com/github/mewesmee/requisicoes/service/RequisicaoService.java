@@ -74,4 +74,19 @@ public class RequisicaoService {
 
         return requisicaoRepository.save(requisicao);
     }
+
+    public Requisicao finalizar(Long requisicaoId) {
+
+        Requisicao requisicao = buscarPorId(requisicaoId);
+
+        if (requisicao.getStatusRequisicao() != StatusRequisicao.EM_ANDAMENTO) {
+            throw new RuntimeException(
+                "Esta requisição não pode ser finalizada");
+        }
+
+        requisicao.setStatusRequisicao(StatusRequisicao.FINALIZADA);
+        requisicao.setDataFinalizacao(LocalDateTime.now());
+
+        return requisicaoRepository.save(requisicao);
+    }
 }
