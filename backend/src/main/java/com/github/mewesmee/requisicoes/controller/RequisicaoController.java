@@ -30,4 +30,14 @@ public class RequisicaoController {
     public Requisicao criar(@PathVariable Long pisoId) {
         return requisicaoService.criar(pisoId);
     }
+
+    @PutMapping("/{id}/iniciar-separacao")
+    public Requisicao iniciarSeparacao(@PathVariable Long id) {
+        return requisicaoService.iniciarSeparacao(id);
+    }
+
+    @PutMapping("/{id}/finalizar")
+    public Requisicao finalizar(@PathVariable Long id) {
+        return requisicaoService.finalizar(id);
+    }
 }

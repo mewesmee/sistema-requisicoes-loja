@@ -2,15 +2,15 @@ package com.github.mewesmee.requisicoes.service;
 
 import java.util.List;
 
-import com.github.mewesmee.requisicoes.model.Produto;
-import com.github.mewesmee.requisicoes.model.Requisicao;
-import com.github.mewesmee.requisicoes.model.StatusRequisicao;
-import com.github.mewesmee.requisicoes.repository.ProdutoRepository;
-import com.github.mewesmee.requisicoes.repository.RequisicaoRepository;
 import org.springframework.stereotype.Service;
 
 import com.github.mewesmee.requisicoes.model.ItemRequisicao;
+import com.github.mewesmee.requisicoes.model.Produto;
+import com.github.mewesmee.requisicoes.model.Requisicao;
+import com.github.mewesmee.requisicoes.model.StatusRequisicao;
 import com.github.mewesmee.requisicoes.repository.ItemRequisicaoRepository;
+import com.github.mewesmee.requisicoes.repository.ProdutoRepository;
+import com.github.mewesmee.requisicoes.repository.RequisicaoRepository;
 
 @Service
 public class ItemRequisicaoService {
@@ -125,6 +125,11 @@ public class ItemRequisicaoService {
     if (quantidadeSeparada == null || quantidadeSeparada < 0) {
         throw new RuntimeException(
                 "A quantidade separada não pode ser negativa");
+    }
+
+    if (quantidadeSeparada > item.getQuantidadeSolicitada()) {
+        throw new RuntimeException(
+                "A quantidade separada não pode ser maior que a solicitada");
     }
 
     item.setQuantidadeSeparada(quantidadeSeparada);
