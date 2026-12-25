@@ -136,4 +136,20 @@ public class ItemRequisicaoService {
 
     return itemRequisicaoRepository.save(item);
     }
+
+    public ItemRequisicao limparQuantidadeSeparada(Long itemId) {
+
+         ItemRequisicao item = buscarPorId(itemId);
+
+         if (item.getRequisicao().getStatusRequisicao()
+                 != StatusRequisicao.EM_SEPARACAO) {
+
+             throw new RuntimeException(
+                     "Não é possível limpar a separação nesta etapa");
+         }
+
+         item.setQuantidadeSeparada(0);
+
+         return itemRequisicaoRepository.save(item);
+    }
 }

@@ -52,4 +52,10 @@ public class ItemRequisicaoController {
                 quantidadeSeparada
         );
     }
+
+    @PutMapping("/{itemId}/limpar-separacao")
+    public ItemRequisicao limparQuantidadeSeparada(@PathVariable Long itemId) {
+
+        return itemRequisicaoService.limparQuantidadeSeparada(itemId);
+    }
 }
